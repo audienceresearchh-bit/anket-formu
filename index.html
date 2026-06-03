@@ -45,7 +45,9 @@ button.send:disabled{opacity:.6}
 .msg.err{background:#fdeaea;color:#b3261e;display:block}
 .done{text-align:center;padding:50px 20px}
 .done h2{color:var(--mor)}
-.req{color:#b3261e}
+.req{color:#b3261e;font-weight:700;margin-left:3px}
+.q.missing{border-color:#b3261e;box-shadow:0 0 0 2px rgba(179,38,30,.18)}
+.q.missing .qt{color:#b3261e}
 </style></head>
 <body>
 <header>
@@ -1046,6 +1048,13 @@ document.querySelectorAll('.chk[data-max]').forEach(function(g){
 var form = document.getElementById('anket');
 var msg = document.getElementById('msg');
 
+// zorunlu sorulara yildiz ekle
+REQUIRED.forEach(function(r){
+  var inp=form.querySelector('[name="'+r+'"]');
+  var qt=inp?inp.closest('.q').querySelector('.qt'):null;
+  if(qt && !qt.querySelector('.req')){ var s=document.createElement('span'); s.className='req'; s.textContent='*'; qt.appendChild(s); }
+});
+
 function collect(){
   var data = {};
   // radio + text + select
@@ -1067,11 +1076,20 @@ form.addEventListener('submit', function(ev){
   ev.preventDefault();
   msg.className='msg'; msg.textContent='';
   var data = collect();
+  form.querySelectorAll('.q.missing').forEach(function(q){ q.classList.remove('missing'); });
   var eksik = REQUIRED.filter(function(r){ return !data[r]; });
   if(eksik.length){
+    var firstEl=null;
+    eksik.forEach(function(r){
+      var inp=form.querySelector('[name="'+r+'"]');
+      var qd=inp?inp.closest('.q'):null;
+      if(qd){ qd.classList.add('missing'); if(!firstEl) firstEl=qd; }
+    });
+    var REQ_LABEL={D1:'Yaş (D1)',D2:'Cinsiyet (D2)',D3:'Eğitim (D3)',D8:'Sınıf (D8)',S6:'Film kategorisi (S6)',IL:'Yaşadığınız il'};
+    var adlar=eksik.map(function(r){return REQ_LABEL[r]||r;});
     msg.className='msg err';
-    msg.textContent='Lütfen zorunlu soruları yanıtlayın: '+eksik.join(', ');
-    window.scrollTo({top:0,behavior:'smooth'});
+    msg.textContent='Şu zorunlu sorular boş kaldı: '+adlar.join(' · ');
+    if(firstEl) firstEl.scrollIntoView({behavior:'smooth', block:'center'});
     return;
   }
   var btn=document.getElementById('sendBtn');
