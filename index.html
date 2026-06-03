@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinema Seyircisi Anketi</title>
+<style>
+:root{--mor:#5b2c83;--mor2:#7e3ff2;--bg:#f4f1f8;--ink:#26203a;--line:#e2dcef;}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 60px}
+header{background:linear-gradient(135deg,var(--mor),var(--mor2));color:#fff;padding:26px 18px;border-radius:0 0 18px 18px;margin-bottom:18px}
+header h1{margin:0 0 6px;font-size:1.35rem}
+header p{margin:0;opacity:.92;font-size:.92rem}
+.sec{background:var(--mor);color:#fff;padding:10px 14px;border-radius:10px;margin:26px 0 12px;font-size:1.05rem}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 3px rgba(50,20,90,.05)}
+.qt{font-weight:600;margin-bottom:10px}
+.qn{display:inline-block;background:var(--mor2);color:#fff;border-radius:6px;padding:1px 8px;font-size:.8rem;margin-right:4px}
+.note{font-size:.82rem;color:#7a7290;margin:4px 0 8px}
+.opts{display:grid;gap:8px}
+.opts.cols2{grid-template-columns:1fr 1fr}
+.opts.cols3{grid-template-columns:1fr 1fr 1fr}
+.opts.cols4{grid-template-columns:repeat(4,1fr)}
+.opts.cols5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:560px){.opts.cols2,.opts.cols3,.opts.cols4,.opts.cols5{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:7px;background:#faf8fe;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;font-size:.93rem}
+.opt input{accent-color:var(--mor2);width:17px;height:17px;flex:none}
+.opt:has(input:checked){background:#efe6fc;border-color:var(--mor2)}
+.txt,.sel{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:.95rem;margin:4px 0;background:#fff}
+.sel{width:auto;min-width:150px}
+.suf{font-size:.9rem;color:#7a7290}
+.contact .txt{margin:6px 0}
+.rankrow{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.rankrow label{font-weight:600}
+.mtxwrap{overflow-x:auto}
+.mtx{border-collapse:collapse;width:100%;font-size:.86rem}
+.mtx th,.mtx td{border:1px solid var(--line);padding:6px 5px;text-align:center}
+.mtx thead th{background:#efe6fc;color:var(--mor);font-weight:600;font-size:.78rem}
+.mtx td.rowh,.mtx th.rowh{text-align:left;min-width:150px;font-weight:500;background:#faf8fe}
+.mtx input{accent-color:var(--mor2);width:18px;height:18px}
+.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 14px;margin-top:20px;border-radius:12px;box-shadow:0 -2px 10px rgba(50,20,90,.07)}
+button.send{width:100%;background:var(--mor2);color:#fff;border:0;border-radius:10px;padding:14px;font-size:1.05rem;font-weight:600;cursor:pointer}
+button.send:disabled{opacity:.6}
+.msg{padding:14px;border-radius:10px;margin:14px 0;display:none;font-weight:500}
+.msg.ok{background:#e6f7ec;color:#1d7a3e;display:block}
+.msg.err{background:#fdeaea;color:#b3261e;display:block}
+.done{text-align:center;padding:50px 20px}
+.done h2{color:var(--mor)}
+.req{color:#b3261e}
+</style></head>
+<body>
+<header>
+  <h1>Cumhuriyetin 100. Yılında Sinema Seyircisi — Anket</h1>
+  <p>TÜBİTAK 1001 Projesi · Mersin Üniversitesi. Yanıtlarınız yalnızca bilimsel araştırma için kullanılacaktır. Yaklaşık 10-15 dakika sürer.</p>
+</header>
+<div class="wrap">
+<form id="anket">
+<h2 class="sec">Demografik Bilgiler</h2>
+<div class="q"><div class="qt"><span class="qn">D1</span> Yaşınız?</div><input class="txt" type="number" name="D1" placeholder="Yaşınızı yazınız"></div>
+<div class="q"><div class="qt"><span class="qn">D2</span> Cinsiyet</div><div class="opts cols3">
+<label class="opt"><input type="radio" name="D2" value="1"> <span>Kadın</span></label>
+<label class="opt"><input type="radio" name="D2" value="2"> <span>Erkek</span></label>
+<label class="opt"><input type="radio" name="D2" value="3"> <span>Belirtmek istemiyorum</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn">D3</span> Eğitim durumu (öğrenci ise devam ettiği / mezun ise son bitirdiği)</div><div class="opts cols2">
+<label class="opt"><input type="radio" name="D3" value="1"> <span>İlkokul</span></label>
+<label class="opt"><input type="radio" name="D3" value="2"> <span>Ortaokul/İlköğretim</span></label>
+<label class="opt"><input type="radio" name="D3" value="3"> <span>Lise veya Dengi</span></label>
+<label class="opt"><input type="radio" name="D3" value="4"> <span>Lisans</span></label>
+<label class="opt"><input type="radio" name="D3" value="5"> <span>Lisansüstü (Master/Doktora)</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn">D4</span> Mesleğiniz</div><input class="txt" type="text" name="D4_metin" placeholder="Mesleğinizi yazınız"><div class="opts cols3">
+<label class="opt"><input type="radio" name="D4" value="1"> <span>Öğrenci</span></label>
+<label class="opt"><input type="radio" name="D4" value="2"> <span>Ev kadını</span></label>
+<label class="opt"><input type="radio" name="D4" value="3"> <span>Çalışan</span></label>
+<label class="opt"><input type="radio" name="D4" value="4"> <span>Çalışmayan</span></label>
+<label class="opt"><input type="radio" name="D4" value="5"> <span>Emekli</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn">D5</span> Medeni durum</div><div class="opts cols2">
+<label class="opt"><input type="radio" name="D5" value="1"> <span>Evli</span></label>
+<label class="opt"><input type="radio" name="D5" value="2"> <span>Bekar</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn">D6</span> Çocuğunuz varsa çocuk sayısı</div><div class="opts cols5">
+<label class="opt"><input type="radio" name="D6" value="0"> <span>Yok</span></label>
+<label class="opt"><input type="radio" name="D6" value="1"> <span>1</span></label>
+<label class="opt"><input type="radio" name="D6" value="2"> <span>2</span></label>
+<label class="opt"><input type="radio" name="D6" value="3"> <span>3</span></label>
+<label class="opt"><input type="radio" name="D6" value="4"> <span>3&#x27;ten fazla</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn">D7.1</span> Hanenizde yaşayan kişi sayısı</div><input class="txt" type="number" name="D7_1" placeholder="Kişi sayısı"></div>
+<div class="q"><div class="qt"><span class="qn">D7.2</span> Haneye giren aylık ortalama gelir</div><input class="txt" type="number" name="D7_2" placeholder="Tutar"> <span class="suf">TL</span></div>
+<div class="q"><div class="qt"><span class="qn">D8</span> Kendinizi ekonomik olarak hangi sınıfa dahil ediyorsunuz?</div><div class="opts cols3">
+<label class="opt"><input type="radio" name="D8" value="1"> <span>Alt</span></label>
+<label class="opt"><input type="radio" name="D8" value="2"> <span>Orta</span></label>
+<label class="opt"><input type="radio" name="D8" value="3"> <span>Orta-Üst</span></label>
+<label class="opt"><input type="radio" name="D8" value="4"> <span>Üst</span></label>
+<label class="opt"><input type="radio" name="D8" value="5"> <span>Bilmiyorum/Fikrim yok</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn">D9.1</span> Annenizin öğrenim durumu</div><div class="opts cols3">
+<label class="opt"><input type="radio" name="D9_1" value="1"> <span>Eğitim görmedi</span></label>
+<label class="opt"><input type="radio" name="D9_1" value="2"> <span>İlkokul</span></label>
+<label class="opt"><input type="radio" name="D9_1" value="3"> <span>Ortaokul</span></label>
+<label class="opt"><input type="radio" name="D9_1" value="4"> <span>Lise</span></label>
+<label class="opt"><input type="radio" name="D9_1" value="5"> <span>Lisans</span></label>
+<label class="opt"><input type="radio" name="D9_1" value="6"> <span>Ön Lisans</span></label>
+<label class="opt"><input type="radio" name="D9_1" value="7"> <span>Lisansüstü</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn">D9.3</span> Babanızın öğrenim durumu</div><div class="opts cols3">
+<label class="opt"><input type="radio" name="D9_3" value="1"> <span>Eğitim görmedi</span></label>
+<label class="opt"><input type="radio" name="D9_3" value="2"> <span>İlkokul</span></label>
+<label class="opt"><input type="radio" name="D9_3" value="3"> <span>Ortaokul</span></label>
+<label class="opt"><input type="radio" name="D9_3" value="4"> <span>Lise</span></label>
+<label class="opt"><input type="radio" name="D9_3" value="5"> <span>Lisans</span></label>
+<label class="opt"><input type="radio" name="D9_3" value="6"> <span>Ön Lisans</span></label>
+<label class="opt"><input type="radio" name="D9_3" value="7"> <span>Lisansüstü</span></label>
+</div></div>
+<h2 class="sec">Kültürel Etkinlikler ve Sosyal Medya</h2>
+<div class="q"><div class="qt"><span class="qn">K1</span> Aşağıdaki mecralardan hangisine, ne kadar zaman ayırıyorsunuz? (online dahil)</div><div class="mtxwrap"><table class="mtx"><thead><tr><th class="rowh"></th>
+<th>Günde 1-3 saat</th>
+<th>Günde 3-5 saat</th>
+<th>Günde 5 saatten fazla</th>
+<th>Haftada birkaç saat</th>
+<th>Hiç zaman ayırmam</th>
+</tr></thead><tbody>
+<tr><td class="rowh">Radyo/Podcast</td>
+<td><input type="radio" name="K1_1" value="1"></td>
+<td><input type="radio" name="K1_1" value="2"></td>
+<td><input type="radio" name="K1_1" value="3"></td>
+<td><input type="radio" name="K1_1" value="4"></td>
+<td><input type="radio" name="K1_1" value="5"></td>
+</tr>
+<tr><td class="rowh">Gazete-Dergi</td>
+<td><input type="radio" name="K1_2" value="1"></td>
+<td><input type="radio" name="K1_2" value="2"></td>
+<td><input type="radio" name="K1_2" value="3"></td>
+<td><input type="radio" name="K1_2" value="4"></td>
+<td><input type="radio" name="K1_2" value="5"></td>
+</tr>
+<tr><td class="rowh">Kitap-Roman</td>
+<td><input type="radio" name="K1_3" value="1"></td>
+<td><input type="radio" name="K1_3" value="2"></td>
+<td><input type="radio" name="K1_3" value="3"></td>
+<td><input type="radio" name="K1_3" value="4"></td>
+<td><input type="radio" name="K1_3" value="5"></td>
+</tr>
+<tr><td class="rowh">Film</td>
+<td><input type="radio" name="K1_4" value="1"></td>
+<td><input type="radio" name="K1_4" value="2"></td>
+<td><input type="radio" name="K1_4" value="3"></td>
+<td><input type="radio" name="K1_4" value="4"></td>
+<td><input type="radio" name="K1_4" value="5"></td>
+</tr>
+<tr><td class="rowh">TV Dizisi</td>
+<td><input type="radio" name="K1_5" value="1"></td>
+<td><input type="radio" name="K1_5" value="2"></td>
+<td><input type="radio" name="K1_5" value="3"></td>
+<td><input type="radio" name="K1_5" value="4"></td>
+<td><input type="radio" name="K1_5" value="5"></td>
+</tr>
+<tr><td class="rowh">Haber</td>
+<td><input type="radio" name="K1_6" value="1"></td>
+<td><input type="radio" name="K1_6" value="2"></td>
+<td><input type="radio" name="K1_6" value="3"></td>
+<td><input type="radio" name="K1_6" value="4"></td>
+<td><input type="radio" name="K1_6" value="5"></td>
+</tr>
+<tr><td class="rowh">Müzik</td>
+<td><input type="radio" name="K1_7" value="1"></td>
+<td><input type="radio" name="K1_7" value="2"></td>
+<td><input type="radio" name="K1_7" value="3"></td>
+<td><input type="radio" name="K1_7" value="4"></td>
+<td><input type="radio" name="K1_7" value="5"></td>
+</tr>
+<tr><td class="rowh">Oyun</td>
+<td><input type="radio" name="K1_8" value="1"></td>
+<td><input type="radio" name="K1_8" value="2"></td>
+<td><input type="radio" name="K1_8" value="3"></td>
+<td><input type="radio" name="K1_8" value="4"></td>
+<td><input type="radio" name="K1_8" value="5"></td>
+</tr>
+<tr><td class="rowh">Sosyal Medya</td>
+<td><input type="radio" name="K1_9" value="1"></td>
+<td><input type="radio" name="K1_9" value="2"></td>
+<td><input type="radio" name="K1_9" value="3"></td>
+<td><input type="radio" name="K1_9" value="4"></td>
+<td><input type="radio" name="K1_9" value="5"></td>
+</tr>
+</tbody></table></div></div>
+<div class="q"><div class="qt"><span class="qn">K2</span> En çok kullandığınız 3 sosyal medya mecrasını sırasıyla seçiniz</div><div class="rankrow"><label>1. <span class="rk"><select class="sel" name="K2_1"><option value="">—</option><option value="1">Instagram</option><option value="2">X - Twitter</option><option value="3">Whatsapp</option><option value="4">Linkedin</option><option value="5">Youtube</option><option value="6">Facebook</option><option value="7">Tik Tok</option><option value="8">Diğer</option></select></span></label><label>2. <span class="rk"><select class="sel" name="K2_2"><option value="">—</option><option value="1">Instagram</option><option value="2">X - Twitter</option><option value="3">Whatsapp</option><option value="4">Linkedin</option><option value="5">Youtube</option><option value="6">Facebook</option><option value="7">Tik Tok</option><option value="8">Diğer</option></select></span></label><label>3. <span class="rk"><select class="sel" name="K2_3"><option value="">—</option><option value="1">Instagram</option><option value="2">X - Twitter</option><option value="3">Whatsapp</option><option value="4">Linkedin</option><option value="5">Youtube</option><option value="6">Facebook</option><option value="7">Tik Tok</option><option value="8">Diğer</option></select></span></label></div><input class="txt" type="text" name="K2_diger" placeholder="Diğer (varsa yazınız)"></div>
+<div class="q"><div class="qt"><span class="qn">K3</span> Sanat ve kültür etkinliklerine ne sıklıkla gidersiniz?</div><div class="mtxwrap"><table class="mtx"><thead><tr><th class="rowh"></th>
+<th>Haftada birkaç kez</th>
+<th>Haftada bir</th>
+<th>Ayda bir kez</th>
+<th>2-3 ayda bir</th>
+<th>6 ayda bir</th>
+<th>Hiç</th>
+</tr></thead><tbody>
+<tr><td class="rowh">Sanat, fotoğraf veya müze etkinlikleri</td>
+<td><input type="radio" name="K3_1" value="1"></td>
+<td><input type="radio" name="K3_1" value="2"></td>
+<td><input type="radio" name="K3_1" value="3"></td>
+<td><input type="radio" name="K3_1" value="4"></td>
+<td><input type="radio" name="K3_1" value="5"></td>
+<td><input type="radio" name="K3_1" value="6"></td>
+</tr>
+<tr><td class="rowh">Konser</td>
+<td><input type="radio" name="K3_2" value="1"></td>
+<td><input type="radio" name="K3_2" value="2"></td>
+<td><input type="radio" name="K3_2" value="3"></td>
+<td><input type="radio" name="K3_2" value="4"></td>
+<td><input type="radio" name="K3_2" value="5"></td>
+<td><input type="radio" name="K3_2" value="6"></td>
+</tr>
+<tr><td class="rowh">Opera, Bale/Müzikal</td>
+<td><input type="radio" name="K3_3" value="1"></td>
+<td><input type="radio" name="K3_3" value="2"></td>
+<td><input type="radio" name="K3_3" value="3"></td>
+<td><input type="radio" name="K3_3" value="4"></td>
+<td><input type="radio" name="K3_3" value="5"></td>
+<td><input type="radio" name="K3_3" value="6"></td>
+</tr>
+<tr><td class="rowh">Tiyatro</td>
+<td><input type="radio" name="K3_4" value="1"></td>
+<td><input type="radio" name="K3_4" value="2"></td>
+<td><input type="radio" name="K3_4" value="3"></td>
+<td><input type="radio" name="K3_4" value="4"></td>
+<td><input type="radio" name="K3_4" value="5"></td>
+<td><input type="radio" name="K3_4" value="6"></td>
+</tr>
+<tr><td class="rowh">Sinema</td>
+<td><input type="radio" name="K3_5" value="1"></td>
+<td><input type="radio" name="K3_5" value="2"></td>
+<td><input type="radio" name="K3_5" value="3"></td>
+<td><input type="radio" name="K3_5" value="4"></td>
+<td><input type="radio" name="K3_5" value="5"></td>
+<td><input type="radio" name="K3_5" value="6"></td>
+</tr>
+<tr><td class="rowh">Halk Şenliği</td>
+<td><input type="radio" name="K3_6" value="1"></td>
+<td><input type="radio" name="K3_6" value="2"></td>
+<td><input type="radio" name="K3_6" value="3"></td>
+<td><input type="radio" name="K3_6" value="4"></td>
+<td><input type="radio" name="K3_6" value="5"></td>
+<td><input type="radio" name="K3_6" value="6"></td>
+</tr>
+</tbody></table></div></div>
+<div class="q"><div class="qt"><span class="qn">K4</span> Sinemaya gitmeden önce/sonra başka bir etkinliğe (yemek, alışveriş vb.) kaç kez katıldınız?</div><div class="opts cols3">
+<label class="opt"><input type="radio" name="K4" value="1"> <span>Hiç katılmadım</span></label>
+<label class="opt"><input type="radio" name="K4" value="2"> <span>Bir kez</span></label>
+<label class="opt"><input type="radio" name="K4" value="3"> <span>İki kez</span></label>
+<label class="opt"><input type="radio" name="K4" value="4"> <span>Üç kez</span></label>
+<label class="opt"><input type="radio" name="K4" value="5"> <span>Üç kereden fazla</span></label>
+</div></div>
+<h2 class="sec">Sinema Deneyimine Dair Sorular</h2>
+<div class="q"><div class="qt"><span class="qn">S1</span> Bir filmi izlemek için tercih ettiğiniz yolları/mecraları belirtiniz</div><div class="mtxwrap"><table class="mtx"><thead><tr><th class="rowh"></th>
+<th>Her Zaman</th>
+<th>Sık Sık</th>
+<th>Nadiren</th>
+<th>Hiçbir Zaman</th>
+</tr></thead><tbody>
+<tr><td class="rowh">Sinema salonları</td>
+<td><input type="radio" name="S1_1" value="1"></td>
+<td><input type="radio" name="S1_1" value="2"></td>
+<td><input type="radio" name="S1_1" value="3"></td>
+<td><input type="radio" name="S1_1" value="4"></td>
+</tr>
+<tr><td class="rowh">Açık Hava Gösterimleri</td>
+<td><input type="radio" name="S1_2" value="1"></td>
+<td><input type="radio" name="S1_2" value="2"></td>
+<td><input type="radio" name="S1_2" value="3"></td>
+<td><input type="radio" name="S1_2" value="4"></td>
+</tr>
+<tr><td class="rowh">Televizyon kanalları</td>
+<td><input type="radio" name="S1_3" value="1"></td>
+<td><input type="radio" name="S1_3" value="2"></td>
+<td><input type="radio" name="S1_3" value="3"></td>
+<td><input type="radio" name="S1_3" value="4"></td>
+</tr>
+<tr><td class="rowh">Platform (Netflix, Mubi, Max, Prime, Disney+ vb.)</td>
+<td><input type="radio" name="S1_4" value="1"></td>
+<td><input type="radio" name="S1_4" value="2"></td>
+<td><input type="radio" name="S1_4" value="3"></td>
+<td><input type="radio" name="S1_4" value="4"></td>
+</tr>
+<tr><td class="rowh">Sosyal Medya Platformları</td>
+<td><input type="radio" name="S1_5" value="1"></td>
+<td><input type="radio" name="S1_5" value="2"></td>
+<td><input type="radio" name="S1_5" value="3"></td>
+<td><input type="radio" name="S1_5" value="4"></td>
+</tr>
+<tr><td class="rowh">Youtube</td>
+<td><input type="radio" name="S1_6" value="1"></td>
+<td><input type="radio" name="S1_6" value="2"></td>
+<td><input type="radio" name="S1_6" value="3"></td>
+<td><input type="radio" name="S1_6" value="4"></td>
+</tr>
+<tr><td class="rowh">İnternet siteleri</td>
+<td><input type="radio" name="S1_7" value="1"></td>
+<td><input type="radio" name="S1_7" value="2"></td>
+<td><input type="radio" name="S1_7" value="3"></td>
+<td><input type="radio" name="S1_7" value="4"></td>
+</tr>
+<tr><td class="rowh">Torrent</td>
+<td><input type="radio" name="S1_8" value="1"></td>
+<td><input type="radio" name="S1_8" value="2"></td>
+<td><input type="radio" name="S1_8" value="3"></td>
+<td><input type="radio" name="S1_8" value="4"></td>
+</tr>
+</tbody></table></div></div>
+<div class="q"><div class="qt"><span class="qn">S2</span> Bir ay içerisinde kaç film izliyorsunuz? (ev, salon, platform, TV dahil)</div><div class="opts cols4">
+<label class="opt"><input type="radio" name="S2" value="1"> <span>Hiç</span></label>
+<label class="opt"><input type="radio" name="S2" value="2"> <span>1-5</span></label>
+<label class="opt"><input type="radio" name="S2" value="3"> <span>6-10</span></label>
+<label class="opt"><input type="radio" name="S2" value="4"> <span>10&#x27;dan fazla</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn">S3</span> En çok hangi film türlerini tercih edersiniz?</div><div class="note">En fazla 3 seçenek.</div><div class="opts cols2 chk" data-name="S3" data-max="3">
+<label class="opt"><input type="checkbox" name="S3" value="1"> <span>Drama</span></label>
+<label class="opt"><input type="checkbox" name="S3" value="2"> <span>Komedi</span></label>
+<label class="opt"><input type="checkbox" name="S3" value="3"> <span>Animasyon</span></label>
+<label class="opt"><input type="checkbox" name="S3" value="4"> <span>Belgesel</span></label>
+<label class="opt"><input type="checkbox" name="S3" value="5"> <span>Aksiyon/Macera</span></label>
+<label class="opt"><input type="checkbox" name="S3" value="6"> <span>Gerilim/Korku/Suç</span></label>
+<label class="opt"><input type="checkbox" name="S3" value="7"> <span>Romantik</span></label>
+<label class="opt"><input type="checkbox" name="S3" value="8"> <span>Bilim Kurgu/Fantastik</span></label>
+<label class="opt"><input type="checkbox" name="S3" value="9"> <span>Müzikal</span></label>
+<label class="opt"><input type="checkbox" name="S3" value="10"> <span>Kısa Film/Deneysel</span></label>
+</div><div class="note">En fazla 3 secenek.</div></div>
+<div class="q"><div class="qt"><span class="qn">S4</span> Hangi ülkelerin/bölgelerin yapımlarını izlemeyi tercih edersiniz? (1&#x27;den 3&#x27;e sıralayınız)</div><div class="mtxwrap"><table class="mtx"><thead><tr><th class="rowh"></th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>Hiç</th>
+</tr></thead><tbody>
+<tr><td class="rowh">Yerli Yapımlar</td>
+<td><input type="radio" name="S4_1" value="1"></td>
+<td><input type="radio" name="S4_1" value="2"></td>
+<td><input type="radio" name="S4_1" value="3"></td>
+<td><input type="radio" name="S4_1" value="4"></td>
+</tr>
+<tr><td class="rowh">Hollywood</td>
+<td><input type="radio" name="S4_2" value="1"></td>
+<td><input type="radio" name="S4_2" value="2"></td>
+<td><input type="radio" name="S4_2" value="3"></td>
+<td><input type="radio" name="S4_2" value="4"></td>
+</tr>
+<tr><td class="rowh">Avrupa</td>
+<td><input type="radio" name="S4_3" value="1"></td>
+<td><input type="radio" name="S4_3" value="2"></td>
+<td><input type="radio" name="S4_3" value="3"></td>
+<td><input type="radio" name="S4_3" value="4"></td>
+</tr>
+<tr><td class="rowh">Latin</td>
+<td><input type="radio" name="S4_4" value="1"></td>
+<td><input type="radio" name="S4_4" value="2"></td>
+<td><input type="radio" name="S4_4" value="3"></td>
+<td><input type="radio" name="S4_4" value="4"></td>
+</tr>
+<tr><td class="rowh">Uzak Doğu</td>
+<td><input type="radio" name="S4_5" value="1"></td>
+<td><input type="radio" name="S4_5" value="2"></td>
+<td><input type="radio" name="S4_5" value="3"></td>
+<td><input type="radio" name="S4_5" value="4"></td>
+</tr>
+<tr><td class="rowh">Diğer ülkeler</td>
+<td><input type="radio" name="S4_6" value="1"></td>
+<td><input type="radio" name="S4_6" value="2"></td>
+<td><input type="radio" name="S4_6" value="3"></td>
+<td><input type="radio" name="S4_6" value="4"></td>
+</tr>
+</tbody></table></div><input class="txt" type="text" name="S4_diger" placeholder="Diğer (varsa belirtiniz)"></div>
+<div class="q"><div class="qt"><span class="qn">S5</span> Yabancı filmleri izlerken öncelikli tercihiniz? (tek cevap)</div><div class="opts cols2">
+<label class="opt"><input type="radio" name="S5" value="1"> <span>Dublajlı izlemeyi tercih ederim</span></label>
+<label class="opt"><input type="radio" name="S5" value="2"> <span>Altyazılı orijinal dilinde</span></label>
+<label class="opt"><input type="radio" name="S5" value="3"> <span>Orijinal dilinde altyazısız</span></label>
+<label class="opt"><input type="radio" name="S5" value="4"> <span>Fark etmez</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn">S6</span> Aşağıdaki film kategorilerinden hangisi size hitap eder? (tek cevap)</div><div class="opts cols1">
+<label class="opt"><input type="radio" name="S6" value="1"> <span>Popüler/Ana akım</span></label>
+<label class="opt"><input type="radio" name="S6" value="2"> <span>Bağımsız/arthouse-sanat sineması</span></label>
+<label class="opt"><input type="radio" name="S6" value="3"> <span>Fark etmez, ikisini de</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn">S7</span> Genellikle filmleri kimlerle izlersiniz? (tek cevap)</div><div class="opts cols2">
+<label class="opt"><input type="radio" name="S7" value="1"> <span>Yalnız</span></label>
+<label class="opt"><input type="radio" name="S7" value="2"> <span>Eşimle/Partnerimle</span></label>
+<label class="opt"><input type="radio" name="S7" value="3"> <span>Ailemle</span></label>
+<label class="opt"><input type="radio" name="S7" value="4"> <span>Arkadaşlarımla</span></label>
+<label class="opt"><input type="radio" name="S7" value="5"> <span>Film kulübü/topluluğunun parçası olarak</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn">S8</span> İzleyeceğiniz filmi neye göre seçersiniz? (0-Hiç Etkili Değil … 3-Son Derece Etkili)</div><div class="mtxwrap"><table class="mtx"><thead><tr><th class="rowh"></th>
+<th>0 - Hiç Etkili Değil</th>
+<th>1</th>
+<th>2</th>
+<th>3 - Son Derece Etkili</th>
+</tr></thead><tbody>
+<tr><td class="rowh">Medya/sosyal medya yorumları</td>
+<td><input type="radio" name="S8_1" value="0"></td>
+<td><input type="radio" name="S8_1" value="1"></td>
+<td><input type="radio" name="S8_1" value="2"></td>
+<td><input type="radio" name="S8_1" value="3"></td>
+</tr>
+<tr><td class="rowh">Arkadaş tavsiyesi</td>
+<td><input type="radio" name="S8_2" value="0"></td>
+<td><input type="radio" name="S8_2" value="1"></td>
+<td><input type="radio" name="S8_2" value="2"></td>
+<td><input type="radio" name="S8_2" value="3"></td>
+</tr>
+<tr><td class="rowh">Film eleştirileri / sinema siteleri (IMDb, Letterboxd vb.)</td>
+<td><input type="radio" name="S8_3" value="0"></td>
+<td><input type="radio" name="S8_3" value="1"></td>
+<td><input type="radio" name="S8_3" value="2"></td>
+<td><input type="radio" name="S8_3" value="3"></td>
+</tr>
+<tr><td class="rowh">Dijital platform önerileri</td>
+<td><input type="radio" name="S8_4" value="0"></td>
+<td><input type="radio" name="S8_4" value="1"></td>
+<td><input type="radio" name="S8_4" value="2"></td>
+<td><input type="radio" name="S8_4" value="3"></td>
+</tr>
+<tr><td class="rowh">Film fragmanları</td>
+<td><input type="radio" name="S8_5" value="0"></td>
+<td><input type="radio" name="S8_5" value="1"></td>
+<td><input type="radio" name="S8_5" value="2"></td>
+<td><input type="radio" name="S8_5" value="3"></td>
+</tr>
+<tr><td class="rowh">Film afişleri</td>
+<td><input type="radio" name="S8_6" value="0"></td>
+<td><input type="radio" name="S8_6" value="1"></td>
+<td><input type="radio" name="S8_6" value="2"></td>
+<td><input type="radio" name="S8_6" value="3"></td>
+</tr>
+<tr><td class="rowh">Kamusal alandaki reklamlar (otobüs, billboard)</td>
+<td><input type="radio" name="S8_7" value="0"></td>
+<td><input type="radio" name="S8_7" value="1"></td>
+<td><input type="radio" name="S8_7" value="2"></td>
+<td><input type="radio" name="S8_7" value="3"></td>
+</tr>
+<tr><td class="rowh">Ödüllü olması</td>
+<td><input type="radio" name="S8_8" value="0"></td>
+<td><input type="radio" name="S8_8" value="1"></td>
+<td><input type="radio" name="S8_8" value="2"></td>
+<td><input type="radio" name="S8_8" value="3"></td>
+</tr>
+<tr><td class="rowh">Oyuncular</td>
+<td><input type="radio" name="S8_9" value="0"></td>
+<td><input type="radio" name="S8_9" value="1"></td>
+<td><input type="radio" name="S8_9" value="2"></td>
+<td><input type="radio" name="S8_9" value="3"></td>
+</tr>
+<tr><td class="rowh">Yönetmen</td>
+<td><input type="radio" name="S8_10" value="0"></td>
+<td><input type="radio" name="S8_10" value="1"></td>
+<td><input type="radio" name="S8_10" value="2"></td>
+<td><input type="radio" name="S8_10" value="3"></td>
+</tr>
+<tr><td class="rowh">Tür</td>
+<td><input type="radio" name="S8_11" value="0"></td>
+<td><input type="radio" name="S8_11" value="1"></td>
+<td><input type="radio" name="S8_11" value="2"></td>
+<td><input type="radio" name="S8_11" value="3"></td>
+</tr>
+<tr><td class="rowh">Konu</td>
+<td><input type="radio" name="S8_12" value="0"></td>
+<td><input type="radio" name="S8_12" value="1"></td>
+<td><input type="radio" name="S8_12" value="2"></td>
+<td><input type="radio" name="S8_12" value="3"></td>
+</tr>
+<tr><td class="rowh">Diğer</td>
+<td><input type="radio" name="S8_13" value="0"></td>
+<td><input type="radio" name="S8_13" value="1"></td>
+<td><input type="radio" name="S8_13" value="2"></td>
+<td><input type="radio" name="S8_13" value="3"></td>
+</tr>
+</tbody></table></div></div>
+<div class="q"><div class="qt"><span class="qn">S9</span> Sevdiğiniz filmleri izlemeyle ilgili ifadelere katılım derecesi</div><div class="mtxwrap"><table class="mtx"><thead><tr><th class="rowh"></th>
+<th>Kesinlikle Katılmıyorum</th>
+<th>Katılmıyorum</th>
+<th>Kararsızım</th>
+<th>Katılıyorum</th>
+<th>Kesinlikle Katılıyorum</th>
+</tr></thead><tbody>
+<tr><td class="rowh">Eğlenmek, rahatlamak için izlerim</td>
+<td><input type="radio" name="S9_1" value="1"></td>
+<td><input type="radio" name="S9_1" value="2"></td>
+<td><input type="radio" name="S9_1" value="3"></td>
+<td><input type="radio" name="S9_1" value="4"></td>
+<td><input type="radio" name="S9_1" value="5"></td>
+</tr>
+<tr><td class="rowh">Sosyalleşmek - arkadaş/aile ile vakit geçirmek için</td>
+<td><input type="radio" name="S9_2" value="1"></td>
+<td><input type="radio" name="S9_2" value="2"></td>
+<td><input type="radio" name="S9_2" value="3"></td>
+<td><input type="radio" name="S9_2" value="4"></td>
+<td><input type="radio" name="S9_2" value="5"></td>
+</tr>
+<tr><td class="rowh">Kültürel/entelektüel bilgi edinmek için</td>
+<td><input type="radio" name="S9_3" value="1"></td>
+<td><input type="radio" name="S9_3" value="2"></td>
+<td><input type="radio" name="S9_3" value="3"></td>
+<td><input type="radio" name="S9_3" value="4"></td>
+<td><input type="radio" name="S9_3" value="5"></td>
+</tr>
+<tr><td class="rowh">Bir şeylerden kaçmak için</td>
+<td><input type="radio" name="S9_4" value="1"></td>
+<td><input type="radio" name="S9_4" value="2"></td>
+<td><input type="radio" name="S9_4" value="3"></td>
+<td><input type="radio" name="S9_4" value="4"></td>
+<td><input type="radio" name="S9_4" value="5"></td>
+</tr>
+<tr><td class="rowh">Duygusal deneyim (korkmak, ağlamak) için</td>
+<td><input type="radio" name="S9_5" value="1"></td>
+<td><input type="radio" name="S9_5" value="2"></td>
+<td><input type="radio" name="S9_5" value="3"></td>
+<td><input type="radio" name="S9_5" value="4"></td>
+<td><input type="radio" name="S9_5" value="5"></td>
+</tr>
+<tr><td class="rowh">Zaman geçirmek için</td>
+<td><input type="radio" name="S9_6" value="1"></td>
+<td><input type="radio" name="S9_6" value="2"></td>
+<td><input type="radio" name="S9_6" value="3"></td>
+<td><input type="radio" name="S9_6" value="4"></td>
+<td><input type="radio" name="S9_6" value="5"></td>
+</tr>
+<tr><td class="rowh">İşimin parçası olduğu için</td>
+<td><input type="radio" name="S9_7" value="1"></td>
+<td><input type="radio" name="S9_7" value="2"></td>
+<td><input type="radio" name="S9_7" value="3"></td>
+<td><input type="radio" name="S9_7" value="4"></td>
+<td><input type="radio" name="S9_7" value="5"></td>
+</tr>
+</tbody></table></div></div>
+<div class="q"><div class="qt"><span class="qn">S10</span> Sinema haber ve gelişmelerini hangi platformdan takip edersiniz? (tek cevap)</div><div class="opts cols2">
+<label class="opt"><input type="radio" name="S10" value="1"> <span>TV</span></label>
+<label class="opt"><input type="radio" name="S10" value="2"> <span>Radyo/Podcast</span></label>
+<label class="opt"><input type="radio" name="S10" value="3"> <span>Gazete-dergi</span></label>
+<label class="opt"><input type="radio" name="S10" value="4"> <span>Sosyal Medya</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn">S11</span> Takip ettiğiniz sinema içerikli haber siteleri var mı?</div><div class="opts cols2">
+<label class="opt"><input type="radio" name="S11" value="1"> <span>Evet, var</span></label>
+<label class="opt"><input type="radio" name="S11" value="2"> <span>Hayır, yok</span></label>
+</div><input class="txt" type="text" name="S11_metin" placeholder="Varsa belirtiniz"></div>
+<div class="q"><div class="qt"><span class="qn">S12</span> İzleyeceğiniz filmle ilgili önceden araştırma yapar mısınız?</div><div class="opts cols2">
+<label class="opt"><input type="radio" name="S12" value="1"> <span>Hiçbir zaman</span></label>
+<label class="opt"><input type="radio" name="S12" value="2"> <span>Nadiren</span></label>
+<label class="opt"><input type="radio" name="S12" value="3"> <span>Sık sık</span></label>
+<label class="opt"><input type="radio" name="S12" value="4"> <span>Her Zaman</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn">S13</span> İzlediğiniz/beğendiğiniz filmleri arkadaşlarınıza tavsiye eder misiniz?</div><div class="opts cols3">
+<label class="opt"><input type="radio" name="S13" value="1"> <span>Evet, her zaman</span></label>
+<label class="opt"><input type="radio" name="S13" value="2"> <span>Evet, ara sıra</span></label>
+<label class="opt"><input type="radio" name="S13" value="3"> <span>Hayır</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn">S14</span> İzlediğiniz filmlerle ilgili internette yorum yapar mısınız?</div><div class="opts cols3">
+<label class="opt"><input type="radio" name="S14" value="1"> <span>Evet, her zaman</span></label>
+<label class="opt"><input type="radio" name="S14" value="2"> <span>Evet, ara sıra</span></label>
+<label class="opt"><input type="radio" name="S14" value="3"> <span>Hayır</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn">S15</span> Kendinizi sinefil olarak tanımlıyor musunuz?</div><div class="opts cols2">
+<label class="opt"><input type="radio" name="S15" value="1"> <span>Evet</span></label>
+<label class="opt"><input type="radio" name="S15" value="2"> <span>Hayır</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn">S16</span> Sinema deneyiminiz için aşağıdaki ifadelerin önem derecesi</div><div class="mtxwrap"><table class="mtx"><thead><tr><th class="rowh"></th>
+<th>Önemli değil</th>
+<th>Az önemli</th>
+<th>Orta</th>
+<th>Önemli</th>
+<th>Çok önemli</th>
+</tr></thead><tbody>
+<tr><td class="rowh">Yeni çıkan bir filmi ilk izleyen olmak</td>
+<td><input type="radio" name="S16_1" value="1"></td>
+<td><input type="radio" name="S16_1" value="2"></td>
+<td><input type="radio" name="S16_1" value="3"></td>
+<td><input type="radio" name="S16_1" value="4"></td>
+<td><input type="radio" name="S16_1" value="5"></td>
+</tr>
+<tr><td class="rowh">İzlediğiniz filmler hakkında başkalarıyla konuşmak</td>
+<td><input type="radio" name="S16_2" value="1"></td>
+<td><input type="radio" name="S16_2" value="2"></td>
+<td><input type="radio" name="S16_2" value="3"></td>
+<td><input type="radio" name="S16_2" value="4"></td>
+<td><input type="radio" name="S16_2" value="5"></td>
+</tr>
+<tr><td class="rowh">Herkesin konuştuğu filmleri izlemek</td>
+<td><input type="radio" name="S16_3" value="1"></td>
+<td><input type="radio" name="S16_3" value="2"></td>
+<td><input type="radio" name="S16_3" value="3"></td>
+<td><input type="radio" name="S16_3" value="4"></td>
+<td><input type="radio" name="S16_3" value="5"></td>
+</tr>
+<tr><td class="rowh">Aşina olmadığınız yeni türleri denemek</td>
+<td><input type="radio" name="S16_4" value="1"></td>
+<td><input type="radio" name="S16_4" value="2"></td>
+<td><input type="radio" name="S16_4" value="3"></td>
+<td><input type="radio" name="S16_4" value="4"></td>
+<td><input type="radio" name="S16_4" value="5"></td>
+</tr>
+<tr><td class="rowh">Gişesi yüksek bir film gösteriminde izleyicilerin parçası olmak</td>
+<td><input type="radio" name="S16_5" value="1"></td>
+<td><input type="radio" name="S16_5" value="2"></td>
+<td><input type="radio" name="S16_5" value="3"></td>
+<td><input type="radio" name="S16_5" value="4"></td>
+<td><input type="radio" name="S16_5" value="5"></td>
+</tr>
+<tr><td class="rowh">Sinema hakkında daha fazla şey öğrenmek</td>
+<td><input type="radio" name="S16_6" value="1"></td>
+<td><input type="radio" name="S16_6" value="2"></td>
+<td><input type="radio" name="S16_6" value="3"></td>
+<td><input type="radio" name="S16_6" value="4"></td>
+<td><input type="radio" name="S16_6" value="5"></td>
+</tr>
+<tr><td class="rowh">En sevdiğiniz sinema salonuna gitmek</td>
+<td><input type="radio" name="S16_7" value="1"></td>
+<td><input type="radio" name="S16_7" value="2"></td>
+<td><input type="radio" name="S16_7" value="3"></td>
+<td><input type="radio" name="S16_7" value="4"></td>
+<td><input type="radio" name="S16_7" value="5"></td>
+</tr>
+<tr><td class="rowh">Festival/film kulübü/topluluğunun parçası olmak</td>
+<td><input type="radio" name="S16_8" value="1"></td>
+<td><input type="radio" name="S16_8" value="2"></td>
+<td><input type="radio" name="S16_8" value="3"></td>
+<td><input type="radio" name="S16_8" value="4"></td>
+<td><input type="radio" name="S16_8" value="5"></td>
+</tr>
+<tr><td class="rowh">Arkadaş/aile tavsiyesi filmleri izlemek</td>
+<td><input type="radio" name="S16_9" value="1"></td>
+<td><input type="radio" name="S16_9" value="2"></td>
+<td><input type="radio" name="S16_9" value="3"></td>
+<td><input type="radio" name="S16_9" value="4"></td>
+<td><input type="radio" name="S16_9" value="5"></td>
+</tr>
+<tr><td class="rowh">Arkadaş/aile ile film izlemek</td>
+<td><input type="radio" name="S16_10" value="1"></td>
+<td><input type="radio" name="S16_10" value="2"></td>
+<td><input type="radio" name="S16_10" value="3"></td>
+<td><input type="radio" name="S16_10" value="4"></td>
+<td><input type="radio" name="S16_10" value="5"></td>
+</tr>
+<tr><td class="rowh">Sinema teknolojik gelişmelerini takip etmek</td>
+<td><input type="radio" name="S16_11" value="1"></td>
+<td><input type="radio" name="S16_11" value="2"></td>
+<td><input type="radio" name="S16_11" value="3"></td>
+<td><input type="radio" name="S16_11" value="4"></td>
+<td><input type="radio" name="S16_11" value="5"></td>
+</tr>
+</tbody></table></div></div>
+<div class="q"><div class="qt"><span class="qn">S17</span> Sinema salonuna ilk kez kaç yaşında gittiniz?</div><input class="txt" type="number" name="S17" placeholder="Yaş"></div>
+<div class="q"><div class="qt"><span class="qn">S18</span> Kiminle gitmiştiniz? (aile, arkadaş, okul vb.)</div><input class="txt" type="text" name="S18" placeholder="Yazınız"></div>
+<div class="q"><div class="qt"><span class="qn">S19</span> Sinemaya genellikle haftanın hangi günü gidersiniz?</div><div class="opts cols2">
+<label class="opt"><input type="radio" name="S19" value="1"> <span>Hafta içi</span></label>
+<label class="opt"><input type="radio" name="S19" value="2"> <span>Hafta sonu</span></label>
+<label class="opt"><input type="radio" name="S19" value="3"> <span>İndirim günleri (Halk günleri)</span></label>
+<label class="opt"><input type="radio" name="S19" value="4"> <span>Fark etmez, her zaman</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn">S20</span> Sinemaya en çok kiminle gidersiniz?</div><div class="opts cols2">
+<label class="opt"><input type="radio" name="S20" value="1"> <span>Yalnız</span></label>
+<label class="opt"><input type="radio" name="S20" value="2"> <span>Eşimle/Partnerimle</span></label>
+<label class="opt"><input type="radio" name="S20" value="3"> <span>Ailemle</span></label>
+<label class="opt"><input type="radio" name="S20" value="4"> <span>Arkadaşlarımla</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn">S21</span> Hangi tür sinema salonlarına ve ne sıklıkla gitmeyi tercih edersiniz?</div><div class="mtxwrap"><table class="mtx"><thead><tr><th class="rowh"></th>
+<th>Sık Sık</th>
+<th>Her Zaman</th>
+<th>Nadiren</th>
+<th>Hiçbir Zaman</th>
+</tr></thead><tbody>
+<tr><td class="rowh">AVM Salonları</td>
+<td><input type="radio" name="S21_1" value="1"></td>
+<td><input type="radio" name="S21_1" value="2"></td>
+<td><input type="radio" name="S21_1" value="3"></td>
+<td><input type="radio" name="S21_1" value="4"></td>
+</tr>
+<tr><td class="rowh">Bağımsız Sinema Salonları</td>
+<td><input type="radio" name="S21_2" value="1"></td>
+<td><input type="radio" name="S21_2" value="2"></td>
+<td><input type="radio" name="S21_2" value="3"></td>
+<td><input type="radio" name="S21_2" value="4"></td>
+</tr>
+<tr><td class="rowh">Açık Hava Gösterimleri</td>
+<td><input type="radio" name="S21_3" value="1"></td>
+<td><input type="radio" name="S21_3" value="2"></td>
+<td><input type="radio" name="S21_3" value="3"></td>
+<td><input type="radio" name="S21_3" value="4"></td>
+</tr>
+<tr><td class="rowh">Kültür Merkezleri/Üniversiteler/Müzeler</td>
+<td><input type="radio" name="S21_4" value="1"></td>
+<td><input type="radio" name="S21_4" value="2"></td>
+<td><input type="radio" name="S21_4" value="3"></td>
+<td><input type="radio" name="S21_4" value="4"></td>
+</tr>
+<tr><td class="rowh">Filmine göre değişir</td>
+<td><input type="radio" name="S21_5" value="1"></td>
+<td><input type="radio" name="S21_5" value="2"></td>
+<td><input type="radio" name="S21_5" value="3"></td>
+<td><input type="radio" name="S21_5" value="4"></td>
+</tr>
+</tbody></table></div></div>
+<div class="q"><div class="qt"><span class="qn">S22</span> Gideceğiniz sinema salonunu neye göre seçersiniz? (1 en önemsiz … 5 en önemli)</div><div class="mtxwrap"><table class="mtx"><thead><tr><th class="rowh"></th>
+<th>En Önemsiz</th>
+<th>Önemsiz</th>
+<th>Orta</th>
+<th>Önemli</th>
+<th>En Önemli</th>
+</tr></thead><tbody>
+<tr><td class="rowh">Koltuk kalitesi, konfor ve temizlik</td>
+<td><input type="radio" name="S22_1" value="1"></td>
+<td><input type="radio" name="S22_1" value="2"></td>
+<td><input type="radio" name="S22_1" value="3"></td>
+<td><input type="radio" name="S22_1" value="4"></td>
+<td><input type="radio" name="S22_1" value="5"></td>
+</tr>
+<tr><td class="rowh">Teknik nedenler, görüntü ve ses kalitesi</td>
+<td><input type="radio" name="S22_2" value="1"></td>
+<td><input type="radio" name="S22_2" value="2"></td>
+<td><input type="radio" name="S22_2" value="3"></td>
+<td><input type="radio" name="S22_2" value="4"></td>
+<td><input type="radio" name="S22_2" value="5"></td>
+</tr>
+<tr><td class="rowh">Perde boyutu/büyüklüğü</td>
+<td><input type="radio" name="S22_3" value="1"></td>
+<td><input type="radio" name="S22_3" value="2"></td>
+<td><input type="radio" name="S22_3" value="3"></td>
+<td><input type="radio" name="S22_3" value="4"></td>
+<td><input type="radio" name="S22_3" value="5"></td>
+</tr>
+<tr><td class="rowh">Bilet fiyatları</td>
+<td><input type="radio" name="S22_4" value="1"></td>
+<td><input type="radio" name="S22_4" value="2"></td>
+<td><input type="radio" name="S22_4" value="3"></td>
+<td><input type="radio" name="S22_4" value="4"></td>
+<td><input type="radio" name="S22_4" value="5"></td>
+</tr>
+<tr><td class="rowh">Yiyecek-içecek maliyeti / promosyonlar</td>
+<td><input type="radio" name="S22_5" value="1"></td>
+<td><input type="radio" name="S22_5" value="2"></td>
+<td><input type="radio" name="S22_5" value="3"></td>
+<td><input type="radio" name="S22_5" value="4"></td>
+<td><input type="radio" name="S22_5" value="5"></td>
+</tr>
+<tr><td class="rowh">Otopark/ulaşım gibi diğer masraflar</td>
+<td><input type="radio" name="S22_6" value="1"></td>
+<td><input type="radio" name="S22_6" value="2"></td>
+<td><input type="radio" name="S22_6" value="3"></td>
+<td><input type="radio" name="S22_6" value="4"></td>
+<td><input type="radio" name="S22_6" value="5"></td>
+</tr>
+<tr><td class="rowh">Ulaşım kolaylığı</td>
+<td><input type="radio" name="S22_7" value="1"></td>
+<td><input type="radio" name="S22_7" value="2"></td>
+<td><input type="radio" name="S22_7" value="3"></td>
+<td><input type="radio" name="S22_7" value="4"></td>
+<td><input type="radio" name="S22_7" value="5"></td>
+</tr>
+<tr><td class="rowh">Diğer insanların tercihi olması</td>
+<td><input type="radio" name="S22_8" value="1"></td>
+<td><input type="radio" name="S22_8" value="2"></td>
+<td><input type="radio" name="S22_8" value="3"></td>
+<td><input type="radio" name="S22_8" value="4"></td>
+<td><input type="radio" name="S22_8" value="5"></td>
+</tr>
+<tr><td class="rowh">Filmlerin çeşitliliği</td>
+<td><input type="radio" name="S22_9" value="1"></td>
+<td><input type="radio" name="S22_9" value="2"></td>
+<td><input type="radio" name="S22_9" value="3"></td>
+<td><input type="radio" name="S22_9" value="4"></td>
+<td><input type="radio" name="S22_9" value="5"></td>
+</tr>
+<tr><td class="rowh">AVM içinde olması</td>
+<td><input type="radio" name="S22_10" value="1"></td>
+<td><input type="radio" name="S22_10" value="2"></td>
+<td><input type="radio" name="S22_10" value="3"></td>
+<td><input type="radio" name="S22_10" value="4"></td>
+<td><input type="radio" name="S22_10" value="5"></td>
+</tr>
+<tr><td class="rowh">Bağımsız sinema olması</td>
+<td><input type="radio" name="S22_11" value="1"></td>
+<td><input type="radio" name="S22_11" value="2"></td>
+<td><input type="radio" name="S22_11" value="3"></td>
+<td><input type="radio" name="S22_11" value="4"></td>
+<td><input type="radio" name="S22_11" value="5"></td>
+</tr>
+<tr><td class="rowh">Diğer</td>
+<td><input type="radio" name="S22_12" value="1"></td>
+<td><input type="radio" name="S22_12" value="2"></td>
+<td><input type="radio" name="S22_12" value="3"></td>
+<td><input type="radio" name="S22_12" value="4"></td>
+<td><input type="radio" name="S22_12" value="5"></td>
+</tr>
+</tbody></table></div></div>
+<div class="q"><div class="qt"><span class="qn">S23</span> Bir filmi sinemada izlemeye karar vermenizde en önemli üç etken?</div><div class="note">En fazla 3 seçenek.</div><div class="opts cols2 chk" data-name="S23" data-max="3">
+<label class="opt"><input type="checkbox" name="S23" value="1"> <span>Oyuncular</span></label>
+<label class="opt"><input type="checkbox" name="S23" value="2"> <span>Yönetmen</span></label>
+<label class="opt"><input type="checkbox" name="S23" value="3"> <span>Filmin türü</span></label>
+<label class="opt"><input type="checkbox" name="S23" value="4"> <span>Yerli film olması</span></label>
+<label class="opt"><input type="checkbox" name="S23" value="5"> <span>Yabancı film olması</span></label>
+<label class="opt"><input type="checkbox" name="S23" value="6"> <span>Ödüllü bir yapım olması</span></label>
+<label class="opt"><input type="checkbox" name="S23" value="7"> <span>Festival filmi olması</span></label>
+<label class="opt"><input type="checkbox" name="S23" value="8"> <span>Önceki bir filmin devamı olması</span></label>
+<label class="opt"><input type="checkbox" name="S23" value="9"> <span>IMDb/Letterboxd puanının yüksek olması</span></label>
+<label class="opt"><input type="checkbox" name="S23" value="10"> <span>Gişe hasılatının yüksek olması</span></label>
+<label class="opt"><input type="checkbox" name="S23" value="11"> <span>Film eleştirileri / yorumlar</span></label>
+<label class="opt"><input type="checkbox" name="S23" value="12"> <span>Arkadaş tavsiyesi</span></label>
+<label class="opt"><input type="checkbox" name="S23" value="13"> <span>Sosyalleşmek için</span></label>
+<label class="opt"><input type="checkbox" name="S23" value="14"> <span>Tematik gösterim (özel kostümlü katılım)</span></label>
+<label class="opt"><input type="checkbox" name="S23" value="15"> <span>3D/IMAX</span></label>
+<label class="opt"><input type="checkbox" name="S23" value="16"> <span>Boş zamanı değerlendirmek</span></label>
+<label class="opt"><input type="checkbox" name="S23" value="17"> <span>Diğer</span></label>
+</div><div class="note">En fazla 3 secenek.</div></div>
+<div class="q"><div class="qt"><span class="qn">S24</span> Daha sık sinemaya gidememe nedenlerinizi puanlayınız</div><div class="mtxwrap"><table class="mtx"><thead><tr><th class="rowh"></th>
+<th>Kesinlikle Katılmıyorum</th>
+<th>Katılmıyorum</th>
+<th>Kararsızım</th>
+<th>Katılıyorum</th>
+<th>Kesinlikle Katılıyorum</th>
+</tr></thead><tbody>
+<tr><td class="rowh">Pandemiden sonra daha az gitmeye başladım</td>
+<td><input type="radio" name="S24_1" value="1"></td>
+<td><input type="radio" name="S24_1" value="2"></td>
+<td><input type="radio" name="S24_1" value="3"></td>
+<td><input type="radio" name="S24_1" value="4"></td>
+<td><input type="radio" name="S24_1" value="5"></td>
+</tr>
+<tr><td class="rowh">Şehrimdeki film sunumunu (mekan/salon) iyi bulmuyorum</td>
+<td><input type="radio" name="S24_2" value="1"></td>
+<td><input type="radio" name="S24_2" value="2"></td>
+<td><input type="radio" name="S24_2" value="3"></td>
+<td><input type="radio" name="S24_2" value="4"></td>
+<td><input type="radio" name="S24_2" value="5"></td>
+</tr>
+<tr><td class="rowh">İstediğim filmi bulamadığım için internette izliyorum</td>
+<td><input type="radio" name="S24_3" value="1"></td>
+<td><input type="radio" name="S24_3" value="2"></td>
+<td><input type="radio" name="S24_3" value="3"></td>
+<td><input type="radio" name="S24_3" value="4"></td>
+<td><input type="radio" name="S24_3" value="5"></td>
+</tr>
+<tr><td class="rowh">Vakit bulamıyorum, çok meşgulüm</td>
+<td><input type="radio" name="S24_4" value="1"></td>
+<td><input type="radio" name="S24_4" value="2"></td>
+<td><input type="radio" name="S24_4" value="3"></td>
+<td><input type="radio" name="S24_4" value="4"></td>
+<td><input type="radio" name="S24_4" value="5"></td>
+</tr>
+<tr><td class="rowh">Birlikte sinemaya gidebileceğim insanların olmayışı</td>
+<td><input type="radio" name="S24_5" value="1"></td>
+<td><input type="radio" name="S24_5" value="2"></td>
+<td><input type="radio" name="S24_5" value="3"></td>
+<td><input type="radio" name="S24_5" value="4"></td>
+<td><input type="radio" name="S24_5" value="5"></td>
+</tr>
+<tr><td class="rowh">Çocuk bakımı/ebeveynlik yükümlülükleri</td>
+<td><input type="radio" name="S24_6" value="1"></td>
+<td><input type="radio" name="S24_6" value="2"></td>
+<td><input type="radio" name="S24_6" value="3"></td>
+<td><input type="radio" name="S24_6" value="4"></td>
+<td><input type="radio" name="S24_6" value="5"></td>
+</tr>
+<tr><td class="rowh">Şehrimde ne gösterildiğine dair bilgi eksikliği</td>
+<td><input type="radio" name="S24_7" value="1"></td>
+<td><input type="radio" name="S24_7" value="2"></td>
+<td><input type="radio" name="S24_7" value="3"></td>
+<td><input type="radio" name="S24_7" value="4"></td>
+<td><input type="radio" name="S24_7" value="5"></td>
+</tr>
+<tr><td class="rowh">Bilet fiyatları pahalı</td>
+<td><input type="radio" name="S24_8" value="1"></td>
+<td><input type="radio" name="S24_8" value="2"></td>
+<td><input type="radio" name="S24_8" value="3"></td>
+<td><input type="radio" name="S24_8" value="4"></td>
+<td><input type="radio" name="S24_8" value="5"></td>
+</tr>
+<tr><td class="rowh">Sevdiğim oyuncu/yönetmenlerin filmlerinin vizyonda olmaması</td>
+<td><input type="radio" name="S24_9" value="1"></td>
+<td><input type="radio" name="S24_9" value="2"></td>
+<td><input type="radio" name="S24_9" value="3"></td>
+<td><input type="radio" name="S24_9" value="4"></td>
+<td><input type="radio" name="S24_9" value="5"></td>
+</tr>
+<tr><td class="rowh">Festival filmlerinin gösterilmemesi</td>
+<td><input type="radio" name="S24_10" value="1"></td>
+<td><input type="radio" name="S24_10" value="2"></td>
+<td><input type="radio" name="S24_10" value="3"></td>
+<td><input type="radio" name="S24_10" value="4"></td>
+<td><input type="radio" name="S24_10" value="5"></td>
+</tr>
+</tbody></table></div></div>
+<div class="q"><div class="qt"><span class="qn">S25</span> Sinema salonu dışında film izlemek için en çok kullandığınız cihazlar</div><div class="mtxwrap"><table class="mtx"><thead><tr><th class="rowh"></th>
+<th>Sık sık</th>
+<th>Bazen</th>
+<th>Nadiren</th>
+<th>Hiçbir zaman</th>
+</tr></thead><tbody>
+<tr><td class="rowh">Televizyon</td>
+<td><input type="radio" name="S25_1" value="1"></td>
+<td><input type="radio" name="S25_1" value="2"></td>
+<td><input type="radio" name="S25_1" value="3"></td>
+<td><input type="radio" name="S25_1" value="4"></td>
+</tr>
+<tr><td class="rowh">Ev Sinema Sistemleri</td>
+<td><input type="radio" name="S25_2" value="1"></td>
+<td><input type="radio" name="S25_2" value="2"></td>
+<td><input type="radio" name="S25_2" value="3"></td>
+<td><input type="radio" name="S25_2" value="4"></td>
+</tr>
+<tr><td class="rowh">Bilgisayar</td>
+<td><input type="radio" name="S25_3" value="1"></td>
+<td><input type="radio" name="S25_3" value="2"></td>
+<td><input type="radio" name="S25_3" value="3"></td>
+<td><input type="radio" name="S25_3" value="4"></td>
+</tr>
+<tr><td class="rowh">Telefon</td>
+<td><input type="radio" name="S25_4" value="1"></td>
+<td><input type="radio" name="S25_4" value="2"></td>
+<td><input type="radio" name="S25_4" value="3"></td>
+<td><input type="radio" name="S25_4" value="4"></td>
+</tr>
+<tr><td class="rowh">Tablet</td>
+<td><input type="radio" name="S25_5" value="1"></td>
+<td><input type="radio" name="S25_5" value="2"></td>
+<td><input type="radio" name="S25_5" value="3"></td>
+<td><input type="radio" name="S25_5" value="4"></td>
+</tr>
+</tbody></table></div></div>
+<div class="q"><div class="qt"><span class="qn">S26</span> Aşağıdaki online platformlardan hangilerine üyeliğiniz var?</div><div class="opts cols2 chk" data-name="S26">
+<label class="opt"><input type="checkbox" name="S26" value="1"> <span>Netflix</span></label>
+<label class="opt"><input type="checkbox" name="S26" value="2"> <span>Blu TV/HBO Max</span></label>
+<label class="opt"><input type="checkbox" name="S26" value="3"> <span>Amazon Prime</span></label>
+<label class="opt"><input type="checkbox" name="S26" value="4"> <span>Disney Plus</span></label>
+<label class="opt"><input type="checkbox" name="S26" value="5"> <span>Gain</span></label>
+<label class="opt"><input type="checkbox" name="S26" value="6"> <span>TV+</span></label>
+<label class="opt"><input type="checkbox" name="S26" value="7"> <span>Beinconnect</span></label>
+<label class="opt"><input type="checkbox" name="S26" value="8"> <span>MUBİ</span></label>
+<label class="opt"><input type="checkbox" name="S26" value="9"> <span>Tabii</span></label>
+<label class="opt"><input type="checkbox" name="S26" value="10"> <span>Diğer</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn">S27</span> Filmleri ev ortamında izlemeyi tercih etme sebepleriniz? (en yakın 3 seçenek)</div><div class="note">En fazla 3 seçenek.</div><div class="opts cols2 chk" data-name="S27" data-max="3">
+<label class="opt"><input type="checkbox" name="S27" value="1"> <span>Sinemaya gelmeyen filmleri bulabilmek için</span></label>
+<label class="opt"><input type="checkbox" name="S27" value="2"> <span>Sinemada kaçırdığım filmleri izleyebilmek için</span></label>
+<label class="opt"><input type="checkbox" name="S27" value="3"> <span>Daha ekonomik</span></label>
+<label class="opt"><input type="checkbox" name="S27" value="4"> <span>Daha rahat</span></label>
+<label class="opt"><input type="checkbox" name="S27" value="5"> <span>Aile/arkadaşlarla yorumlayarak izleyebilmek için</span></label>
+<label class="opt"><input type="checkbox" name="S27" value="6"> <span>Sıkılırsam durdurup devam edebilmek için</span></label>
+<label class="opt"><input type="checkbox" name="S27" value="7"> <span>Beğendiğim filmleri tekrar izleyebilmek için</span></label>
+<label class="opt"><input type="checkbox" name="S27" value="8"> <span>İstediğim zamanda/saatte izleyebilmek için</span></label>
+<label class="opt"><input type="checkbox" name="S27" value="9"> <span>Toplu izleme seansları düzenlemek için</span></label>
+<label class="opt"><input type="checkbox" name="S27" value="10"> <span>Hızlı izleme/atlayarak izleme seçeneği</span></label>
+<label class="opt"><input type="checkbox" name="S27" value="11"> <span>Diğer</span></label>
+</div><div class="note">En fazla 3 secenek.</div></div>
+<div class="q"><div class="qt"><span class="qn">S28</span> Ev ve sinema salonları dışında filmleri nerelerde, hangi sıklıkta izlersiniz?</div><div class="mtxwrap"><table class="mtx"><thead><tr><th class="rowh"></th>
+<th>Sık sık</th>
+<th>Bazen</th>
+<th>Nadiren</th>
+<th>Hiçbir zaman</th>
+</tr></thead><tbody>
+<tr><td class="rowh">Topluluk/film kulübü etkinliklerinde</td>
+<td><input type="radio" name="S28_1" value="1"></td>
+<td><input type="radio" name="S28_1" value="2"></td>
+<td><input type="radio" name="S28_1" value="3"></td>
+<td><input type="radio" name="S28_1" value="4"></td>
+</tr>
+<tr><td class="rowh">Sanat galerisi veya müze sergisinde</td>
+<td><input type="radio" name="S28_2" value="1"></td>
+<td><input type="radio" name="S28_2" value="2"></td>
+<td><input type="radio" name="S28_2" value="3"></td>
+<td><input type="radio" name="S28_2" value="4"></td>
+</tr>
+<tr><td class="rowh">Diğer</td>
+<td><input type="radio" name="S28_3" value="1"></td>
+<td><input type="radio" name="S28_3" value="2"></td>
+<td><input type="radio" name="S28_3" value="3"></td>
+<td><input type="radio" name="S28_3" value="4"></td>
+</tr>
+</tbody></table></div></div>
+<div class="q"><div class="qt"><span class="qn">S29</span> Seyahatte ve toplu taşımada filmleri hangi sıklıkta izlersiniz?</div><div class="mtxwrap"><table class="mtx"><thead><tr><th class="rowh"></th>
+<th>Sık sık</th>
+<th>Bazen</th>
+<th>Nadiren</th>
+<th>Hiçbir zaman</th>
+</tr></thead><tbody>
+<tr><td class="rowh">Seyahatte (uçak/tren/gemi)</td>
+<td><input type="radio" name="S29_1" value="1"></td>
+<td><input type="radio" name="S29_1" value="2"></td>
+<td><input type="radio" name="S29_1" value="3"></td>
+<td><input type="radio" name="S29_1" value="4"></td>
+</tr>
+<tr><td class="rowh">Şehir içi toplu taşımada</td>
+<td><input type="radio" name="S29_2" value="1"></td>
+<td><input type="radio" name="S29_2" value="2"></td>
+<td><input type="radio" name="S29_2" value="3"></td>
+<td><input type="radio" name="S29_2" value="4"></td>
+</tr>
+<tr><td class="rowh">Diğer</td>
+<td><input type="radio" name="S29_3" value="1"></td>
+<td><input type="radio" name="S29_3" value="2"></td>
+<td><input type="radio" name="S29_3" value="3"></td>
+<td><input type="radio" name="S29_3" value="4"></td>
+</tr>
+<tr><td class="rowh">Dışarıda izlemem</td>
+<td><input type="radio" name="S29_4" value="1"></td>
+<td><input type="radio" name="S29_4" value="2"></td>
+<td><input type="radio" name="S29_4" value="3"></td>
+<td><input type="radio" name="S29_4" value="4"></td>
+</tr>
+</tbody></table></div></div>
+<h2 class="sec">İletişim ve Görüşme Onayı</h2>
+<div class="q"><div class="qt"><span class="qn">İL</span> Yaşadığınız il</div><div class="opts cols3">
+<label class="opt"><input type="radio" name="IL" value="İstanbul"> <span>İstanbul</span></label>
+<label class="opt"><input type="radio" name="IL" value="Ankara"> <span>Ankara</span></label>
+<label class="opt"><input type="radio" name="IL" value="İzmir"> <span>İzmir</span></label>
+<label class="opt"><input type="radio" name="IL" value="Bursa"> <span>Bursa</span></label>
+<label class="opt"><input type="radio" name="IL" value="Adana"> <span>Adana</span></label>
+<label class="opt"><input type="radio" name="IL" value="Tekirdağ"> <span>Tekirdağ</span></label>
+<label class="opt"><input type="radio" name="IL" value="Kayseri"> <span>Kayseri</span></label>
+<label class="opt"><input type="radio" name="IL" value="Samsun"> <span>Samsun</span></label>
+<label class="opt"><input type="radio" name="IL" value="Gaziantep"> <span>Gaziantep</span></label>
+<label class="opt"><input type="radio" name="IL" value="Van"> <span>Van</span></label>
+<label class="opt"><input type="radio" name="IL" value="Trabzon"> <span>Trabzon</span></label>
+<label class="opt"><input type="radio" name="IL" value="Erzurum"> <span>Erzurum</span></label>
+<label class="opt"><input type="radio" name="IL" value="Diğer"> <span>Diğer</span></label>
+</div><input class="txt" type="text" name="IL_diger" placeholder="Diğer il (yazınız)"></div>
+<div class="q"><div class="qt"><span class="qn">GÖRÜŞME</span> Önümüzdeki aylarda çevrimiçi bireysel görüşme planlıyoruz. Katılmak ister misiniz?</div><div class="opts cols2">
+<label class="opt"><input type="radio" name="gorusme" value="1"> <span>Evet</span></label>
+<label class="opt"><input type="radio" name="gorusme" value="2"> <span>Hayır</span></label>
+</div></div>
+<div class="q"><div class="qt"><span class="qn"></span> İletişim bilgileri</div><div class="contact"><input class="txt" type="text" name="ad_soyad" placeholder="Ad Soyad"><input class="txt" type="tel" name="telefon" placeholder="Telefon"><input class="txt" type="email" name="eposta" placeholder="E-posta"></div></div>
+<div class="msg" id="msg"></div>
+<div class="bar"><button class="send" type="submit" id="sendBtn">Anketi Gönder</button></div>
+</form>
+<div class="done" id="done" style="display:none">
+  <h2>Teşekkür ederiz</h2>
+  <p>Yanıtlarınız kaydedildi. Katkınız için teşekkürler.</p>
+</div>
+</div>
+<script>
+// ====== AYAR: Apps Script Web App URL'ini buraya yapistirin ======
+var SCRIPT_URL = "BURAYA_APPS_SCRIPT_URL";
+var REQUIRED = ["D1", "D2", "D3", "D8", "S6", "IL"];
+
+// checkbox max-secim limiti
+document.querySelectorAll('.chk[data-max]').forEach(function(g){
+  var max = parseInt(g.dataset.max);
+  g.addEventListener('change', function(e){
+    var checked = g.querySelectorAll('input:checked');
+    if(checked.length > max){ e.target.checked = false; }
+  });
+});
+
+var form = document.getElementById('anket');
+var msg = document.getElementById('msg');
+
+function collect(){
+  var data = {};
+  // radio + text + select
+  form.querySelectorAll('input[type=radio]:checked, input[type=text], input[type=number], input[type=tel], input[type=email], select').forEach(function(el){
+    if(el.type==='radio'){ data[el.name]=el.value; }
+    else if(el.value!==''){ data[el.name]=el.value; }
+  });
+  // checkbox -> virgullu
+  var seen={};
+  form.querySelectorAll('input[type=checkbox]').forEach(function(el){
+    if(!seen[el.name]) seen[el.name]=[];
+    if(el.checked) seen[el.name].push(el.value);
+  });
+  for(var k in seen){ data[k]=seen[k].join(','); }
+  return data;
+}
+
+form.addEventListener('submit', function(ev){
+  ev.preventDefault();
+  msg.className='msg'; msg.textContent='';
+  var data = collect();
+  var eksik = REQUIRED.filter(function(r){ return !data[r]; });
+  if(eksik.length){
+    msg.className='msg err';
+    msg.textContent='Lütfen zorunlu soruları yanıtlayın: '+eksik.join(', ');
+    window.scrollTo({top:0,behavior:'smooth'});
+    return;
+  }
+  var btn=document.getElementById('sendBtn');
+  btn.disabled=true; btn.textContent='Gönderiliyor...';
+  fetch(SCRIPT_URL, {
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body: JSON.stringify(data)
+  }).then(function(){
+    form.style.display='none';
+    document.getElementById('done').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }).catch(function(){
+    msg.className='msg err';
+    msg.textContent='Gönderim sırasında hata oluştu. Lütfen tekrar deneyin.';
+    btn.disabled=false; btn.textContent='Anketi Gönder';
+  });
+});
+</script>
+</body></html>
